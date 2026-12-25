@@ -9,7 +9,7 @@ chmod +x start.sh
 ./start.sh
 ```
 
-Then open `frontend/dist/index.html` in your browser.
+Then open http://localhost:5002 in your browser.
 
 ## Demo Logins
 

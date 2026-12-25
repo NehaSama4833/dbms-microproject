@@ -2,8 +2,15 @@ from flask import Flask, request, jsonify
 from flask_cors import CORS
 import sqlite3, hashlib, jwt, uuid, os, datetime, json
 
-app = Flask(__name__)
+DIST = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "frontend", "dist")
+
+app = Flask(__name__, static_folder=DIST, static_url_path="")
 CORS(app)
+
+@app.route("/")
+def home():
+    return app.send_static_file("index.html")
+
 SECRET = "hackportal_secret_2024"
 DB_PATH = os.path.join(os.path.dirname(__file__), "hackportal.db")
 

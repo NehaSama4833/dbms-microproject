@@ -29,14 +29,10 @@ fi
 
 echo "✅ Backend running (PID $BACKEND_PID)"
 
-# Start frontend
-echo ""
-echo "🌐 Opening frontend..."
 echo ""
 echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
 echo "  HackPortal is ready!"
-echo "  Open: file://$(pwd)/frontend/dist/index.html"
-echo "  OR serve: cd frontend && npx serve dist -p 3000"
+echo "  Open: http://localhost:5002"
 echo ""
 echo "  Demo Logins:"
 echo "  Student: arjun@hack.com / pass123"
