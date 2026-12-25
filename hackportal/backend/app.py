@@ -1,6 +1,6 @@
 from flask import Flask, request, jsonify
 from flask_cors import CORS
-import sqlite3, hashlib, jwt, uuid, os, datetime, json
+import sqlite3, hashlib, jwt, uuid, os, datetime, json, secrets
 
 DIST = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "frontend", "dist")
 
@@ -11,7 +11,8 @@ CORS(app)
 def home():
     return app.send_static_file("index.html")
 
-SECRET = "hackportal_secret_2024"
+# Signs the login tokens. A new one on every start, unless you set your own.
+SECRET = os.environ.get("HACKPORTAL_SECRET") or secrets.token_hex(32)
 DB_PATH = os.path.join(os.path.dirname(__file__), "hackportal.db")
 
 def get_db():
