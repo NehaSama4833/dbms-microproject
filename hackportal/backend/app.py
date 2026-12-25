@@ -86,6 +86,12 @@ def init_db():
         FOREIGN KEY (team_id) REFERENCES teams(id)
     );
     """)
+
+    # the demo data goes in once, not again on every start
+    if c.execute("SELECT 1 FROM users LIMIT 1").fetchone():
+        conn.commit()
+        conn.close()
+        return
     conn.commit()
 
     # Seed data
